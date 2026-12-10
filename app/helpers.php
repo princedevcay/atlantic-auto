@@ -145,13 +145,18 @@ function customer_tracking(): bool
 }
 
 /**
- * Social profiles from config (contact.tiktok, contact.youtube, contact.instagram).
+ * Social profiles from config (contact.facebook, contact.instagram, contact.tiktok, contact.youtube).
  * Only full https:// links on the expected site are shown.
  * @return list<array{key: string, label: string, url: string}>
  */
 function social_links(): array
 {
-    $sites = ['tiktok' => ['TikTok', 'tiktok.com'], 'youtube' => ['YouTube', 'youtube.com'], 'instagram' => ['Instagram', 'instagram.com']];
+    $sites = [
+        'facebook' => ['Facebook', 'facebook.com'],
+        'instagram' => ['Instagram', 'instagram.com'],
+        'tiktok' => ['TikTok', 'tiktok.com'],
+        'youtube' => ['YouTube', 'youtube.com'],
+    ];
     $out = [];
     foreach ($sites as $key => [$label, $host]) {
         $url = contact($key);

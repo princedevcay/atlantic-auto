@@ -92,20 +92,31 @@ $specs = array_filter([
               <div class="hidden" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <div>
                 <label for="name">Full name</label>
-                <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required value="<?= e(old($old, 'name')) ?>" class="mt-1"<?= field_attrs($errors, 'name') ?>>
+                <input id="name" data-wa-label="Name" name="name" type="text" autocomplete="name" maxlength="120" required value="<?= e(old($old, 'name')) ?>" class="mt-1"<?= field_attrs($errors, 'name') ?>>
                 <?= field_error($errors, 'name') ?>
               </div>
               <div>
                 <label for="phone">Phone or WhatsApp number</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required value="<?= e(old($old, 'phone')) ?>" class="mt-1"<?= field_attrs($errors, 'phone') ?>>
+                <input id="phone" data-wa-label="Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required value="<?= e(old($old, 'phone')) ?>" class="mt-1"<?= field_attrs($errors, 'phone') ?>>
                 <?= field_error($errors, 'phone') ?>
               </div>
               <div>
                 <label for="message">Message <span class="font-normal text-muted">(optional)</span></label>
-                <textarea id="message" name="message" rows="3" maxlength="2000" class="mt-1"<?= field_attrs($errors, 'message') ?>><?= e(old($old, 'message')) ?></textarea>
+                <textarea id="message" data-wa-label="Message" name="message" rows="3" maxlength="2000" class="mt-1"<?= field_attrs($errors, 'message') ?>><?= e(old($old, 'message')) ?></textarea>
                 <?= field_error($errors, 'message') ?>
               </div>
-              <button type="submit" class="btn-primary w-full" data-busy="Sending...">Send my interest</button>
+              <?php $waBase = whatsapp_url(); ?>
+              <div class="flex flex-col gap-3">
+                <button type="submit" class="btn-primary w-full" data-busy="Sending...">Send my interest</button>
+                <?php if ($waBase !== ''): ?>
+                  <button type="button" class="btn-secondary w-full" data-wa-send="<?= e($waBase) ?>" data-wa-intro="Hello Atlantic Auto And Shipping Services, I am interested in the <?= e($title) ?> (reference <?= e($car['reference']) ?>)." hidden>
+                    <img src="<?= e(asset('img/brands/whatsapp.svg')) ?>" alt="" width="20" height="20" class="h-5 w-5"> Send to WhatsApp
+                  </button>
+                <?php endif; ?>
+              </div>
+              <?php if ($waBase !== ''): ?>
+                <p class="hidden text-xs text-muted" data-wa-note>Send to WhatsApp opens WhatsApp with your details filled in. Check them, then press send in WhatsApp.</p>
+              <?php endif; ?>
               <p class="text-xs text-muted">See our <a href="/privacy">privacy notice</a>.</p>
             </form>
           </div>

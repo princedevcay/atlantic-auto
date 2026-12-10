@@ -29,16 +29,17 @@ return [
         'alerts' => '',                   // developer address for security alerts
     ],
     'contact' => [
-        'phone' => '',                    // +233 format, e.g. +233 XX XXX XXXX
-        'whatsapp' => '',                 // digits only with country code, e.g. 233XXXXXXXXX
-        'email' => '',
-        'address' => '',
+        'phone' => '+233 20 900 7733',    // +233 format, e.g. +233 20 900 7733
+        'whatsapp' => '233209007733',     // digits only with country code, e.g. 233209007733
+        'email' => 'info@atlanticautoservices.com',
+        'address' => 'Accra, Ghana',
         'hours' => '',
         'map_url' => '',
         // Social media profile links (full https:// URLs). Leave '' to hide an icon.
-        'tiktok' => '',
+        'facebook' => 'https://www.facebook.com',
+        'instagram' => 'https://www.instagram.com',
+        'tiktok' => 'https://www.tiktok.com',
         'youtube' => '',
-        'instagram' => '',
     ],
     'features' => [
         // Customer tracking pages (/track, private links). Off for now: tracking is for the team (client, 18 Nov 2026).

@@ -162,6 +162,13 @@
       if (missing) {
         missing.setAttribute('aria-invalid', 'true');
         missing.setAttribute('data-wa-missing', '');
+        missing.addEventListener('input', function clearMissing() {
+          if (missing.value.trim() !== '') {
+            missing.removeAttribute('aria-invalid');
+            missing.removeAttribute('data-wa-missing');
+            missing.removeEventListener('input', clearMissing);
+          }
+        });
         missing.reportValidity();
         missing.focus();
         return;
