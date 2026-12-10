@@ -16,13 +16,14 @@ final class ContactTest extends TestCase
     public function testSocialLinksOnlyShowHttpsProfilesOnTheRightSite(): void
     {
         Config::set(test_config(['contact' => [
+            'facebook' => 'https://www.facebook.com',
             'tiktok' => 'https://www.tiktok.com/@atlanticautogh',
             'youtube' => 'http://www.youtube.com/@atlanticautogh',
             'instagram' => 'https://instagram.com.evil.example/atlantic',
         ]]));
         $links = social_links();
-        $this->assertCount(1, $links, 'plain http and lookalike hosts are dropped');
-        $this->assertSame('tiktok', $links[0]['key']);
+        $this->assertCount(2, $links, 'plain http and lookalike hosts are dropped');
+        $this->assertSame(['facebook', 'tiktok'], array_column($links, 'key'));
     }
 
     public function testNoSocialLinksWhenEmpty(): void

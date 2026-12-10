@@ -2,6 +2,10 @@
 // Contact details come from config.php. An empty value is hidden; placeholders never ship (PG-015).
 $dark = $dark ?? false;
 $socials = social_links();
+$waSocial = whatsapp_url('Hello Atlantic, I have a question.');
+if ($waSocial !== '') {
+    $socials[] = ['key' => 'whatsapp', 'label' => 'WhatsApp', 'url' => $waSocial];
+}
 $text = $dark ? 'text-white/90 hover:text-white' : 'text-ink hover:text-primary';
 $muted = $dark ? 'text-white/70' : 'text-muted';
 $items = [];

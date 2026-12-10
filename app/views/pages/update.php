@@ -41,12 +41,12 @@
         <button type="submit" class="btn-primary w-full sm:w-auto" data-busy="Sending...">Send update request</button>
         <?php if ($waBase !== ''): ?>
           <button type="button" class="btn-secondary w-full sm:w-auto" data-wa-send="<?= e($waBase) ?>" data-wa-intro="Hello Atlantic Auto And Shipping Services, I would like an update on my vehicle." hidden>
-            <img src="<?= e(asset('img/brands/whatsapp.svg')) ?>" alt="" width="20" height="20" class="h-5 w-5"> Send on WhatsApp
+            <img src="<?= e(asset('img/brands/whatsapp.svg')) ?>" alt="" width="20" height="20" class="h-5 w-5"> Send to WhatsApp
           </button>
         <?php endif; ?>
       </div>
       <?php if ($waBase !== ''): ?>
-        <p class="hidden text-xs text-muted" data-wa-note>Send on WhatsApp opens WhatsApp with your details filled in. Check them, then press send in WhatsApp.</p>
+        <p class="hidden text-xs text-muted" data-wa-note>Send to WhatsApp opens WhatsApp with your details filled in. Check them, then press send in WhatsApp.</p>
       <?php endif; ?>
     </form>
   </div>
