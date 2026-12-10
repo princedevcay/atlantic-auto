@@ -97,7 +97,7 @@ $shareImage = $baseUrl . '/assets/img/og-image.jpg'; // logo on white, 1200x630,
 </main>
 
 <footer class="on-navy bg-navy text-white">
-  <div class="container-x grid gap-10 py-12 md:grid-cols-3">
+  <div class="container-x grid items-start gap-10 py-12 md:grid-cols-3">
     <div>
       <picture>
         <source srcset="<?= e(asset('img/logo-white.webp')) ?>" type="image/webp">
@@ -105,16 +105,19 @@ $shareImage = $baseUrl . '/assets/img/og-image.jpg'; // logo on white, 1200x630,
       </picture>
       <p class="mt-4 max-w-xs text-sm text-white/80">Vehicle importation from the USA to Ghana, tracked from the point of sale through shipping.</p>
     </div>
-    <nav aria-label="Footer" class="grid grid-cols-2 gap-2 text-sm">
-      <a href="/cars" class="text-white/90 no-underline hover:text-white">Cars for Sale</a>
-      <a href="/services" class="text-white/90 no-underline hover:text-white">Services</a>
-      <a href="/how-it-works" class="text-white/90 no-underline hover:text-white">How It Works</a>
-      <?php if (customer_tracking()): ?><a href="/track" class="text-white/90 no-underline hover:text-white">Track Your Vehicle</a><?php endif; ?>
-      <a href="/about" class="text-white/90 no-underline hover:text-white">About Us</a>
-      <a href="/contact" class="text-white/90 no-underline hover:text-white">Contact</a>
-      <a href="/privacy" class="text-white/90 no-underline hover:text-white">Privacy Policy</a>
-      <a href="/terms" class="text-white/90 no-underline hover:text-white">Terms of Use</a>
-    </nav>
+    <div>
+      <h2 class="text-base font-semibold text-white">Quick links</h2>
+      <nav aria-label="Footer" class="mt-3 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+        <a href="/cars" class="text-white/90 no-underline hover:text-white">Cars for Sale</a>
+        <a href="/services" class="text-white/90 no-underline hover:text-white">Services</a>
+        <a href="/how-it-works" class="text-white/90 no-underline hover:text-white">How It Works</a>
+        <?php if (customer_tracking()): ?><a href="/track" class="text-white/90 no-underline hover:text-white">Track Your Vehicle</a><?php endif; ?>
+        <a href="/about" class="text-white/90 no-underline hover:text-white">About Us</a>
+        <a href="/contact" class="text-white/90 no-underline hover:text-white">Contact</a>
+        <a href="/privacy" class="text-white/90 no-underline hover:text-white">Privacy Policy</a>
+        <a href="/terms" class="text-white/90 no-underline hover:text-white">Terms of Use</a>
+      </nav>
+    </div>
     <?= App\Core\View::fetch('partials/contact-list', ['dark' => true]) ?>
   </div>
   <div class="border-t border-white/15">
