@@ -1,7 +1,7 @@
 # Security
 
-Status: APPROVED 0.3.0 on 18 Nov 2026 (CHG-003 open launch; 0.2.0 and 0.1.0 approved earlier). Scope: development, production:namecheap-cpanel
-Design digest: 0fdc28433c05edd0f656b338b74a33cbd41d51dc71ddf38dd08514ab2b43f383
+Status: APPROVED 0.3.0 on 18 Nov 2026, resealed 31 Dec 2026 for CHG-004 (time-limited admin bypass of PR checks while GitHub Actions is billing-locked, ends 31 Jan 2027 at the latest). Scope: development, production:namecheap-cpanel
+Design digest: b4ddea58e37f041b2ae0e30895938fac226110bc408211a578033ad202ae8b36
 Baseline version: 0.3.0
 Canonical record: `security-baseline.yaml`
 Owner: developer (PrinceCaleb.dev)
