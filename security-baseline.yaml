@@ -1,6 +1,6 @@
 schema_version: "2.3"
 baseline_version: "0.3.0"
-record_digest: "0fdc28433c05edd0f656b338b74a33cbd41d51dc71ddf38dd08514ab2b43f383"
+record_digest: "b4ddea58e37f041b2ae0e30895938fac226110bc408211a578033ad202ae8b36"
 project:
   id: "PRJ-ATLANTIC-AUTO-001"
   name: "Atlantic Auto and Shipping Services website"
@@ -724,7 +724,7 @@ monitoring:
     owner: "developer (PrinceCaleb.dev)"
     configuration_status: "NOT_CONFIGURED"
     baseline_version: "0.3.0"
-    record_digest: "0fdc28433c05edd0f656b338b74a33cbd41d51dc71ddf38dd08514ab2b43f383"
+    record_digest: "b4ddea58e37f041b2ae0e30895938fac226110bc408211a578033ad202ae8b36"
     environments: ["production"]
     handed_off_at: null
     acknowledged_at: null
@@ -784,9 +784,9 @@ engineering:
 approval:
   decision: "APPROVED"
   approver: "Prince Caleb (owner, PrinceCaleb.dev)"
-  approved_at: "2026-11-18T13:23:53Z"
+  approved_at: "2026-12-31T09:43:23Z"
   baseline_version: "0.3.0"
-  record_digest: "0fdc28433c05edd0f656b338b74a33cbd41d51dc71ddf38dd08514ab2b43f383"
+  record_digest: "b4ddea58e37f041b2ae0e30895938fac226110bc408211a578033ad202ae8b36"
   scope: ["development", "production:namecheap-cpanel"]
   expires_at: null
 changes:
@@ -829,3 +829,17 @@ changes:
     compensating_controls: "HSTS stays off until GATE-005 confirms HTTPS; sample cars carry a Sample badge and take no enquiries; the admin keeps password plus TOTP and lockout; code-level controls were verified locally (EVD-004); a GATE-005 failure is fixed or the site is taken offline by the developer"
     requested_by: "owner (chat, 18 Nov 2026)"
     proposed_at: "2026-11-18"
+  - id: "CHG-004"
+    type: "MODIFIED"
+    status: "PROPOSED"
+    material: true
+    security_impact: "LOW"
+    targets: ["GATE-002", "EVD-002"]
+    summary: "Time-limited admin bypass of the required pull request checks while GitHub Actions cannot run (account billing lock)"
+    old_rule: "secret-scan, dependency-audit and php-lint-and-tests must pass before any merge to main, admins included"
+    new_rule: "The three checks stay required for everyone; the owner (repository admin) may merge with them failing only when they never started because of the billing lock, after the same checks were run locally and their results written in the pull request"
+    reason: "Since 2026-12-17 every Actions job on the owner's account fails to start (account locked by a billing issue: the card on file is no longer accepted). With admins included, no pull request could be merged, although the code is checked and already deployed by hand through the hosting tools"
+    compensating_controls: "Before each pull request the developer runs on the Mac: composer audit --locked, scripts/npm-audit.mjs, validate_baseline.py --strict-warnings, php -l on changed PHP files and phpunit (database tests reported as not run), plus a search of the changed files and history for keys and passwords, and writes the results in the pull request; Dependabot and any other contributor are still blocked by the checks; only the owner can bypass; ends when the new card is added and Actions runs again (then admin enforcement is switched back on and open pull requests re-run), or on 2027-01-31, whichever is first"
+    requested_by: "owner (chat, 31 Dec 2026: yes to admin skipping plus a time-limited exception)"
+    proposed_at: "2026-12-31"
+    expires_at: "2027-01-31"
