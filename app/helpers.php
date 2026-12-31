@@ -57,6 +57,12 @@ function whatsapp_display(): string
     return '+' . $num;
 }
 
+/** Call numbers to show, in order: contact.phone first, then contact.phone2. Empty ones are left out. */
+function phone_numbers(): array
+{
+    return array_values(array_filter([contact('phone'), contact('phone2')], static fn (string $p): bool => $p !== ''));
+}
+
 function tel_url(string $phone): string
 {
     return 'tel:' . preg_replace('/[^\d+]/', '', $phone);

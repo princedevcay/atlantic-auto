@@ -30,6 +30,7 @@ return [
     ],
     'contact' => [
         'phone' => '+233 20 900 7733',    // +233 format, e.g. +233 20 900 7733
+        'phone2' => '+233 53 040 9118',   // optional second call number, same format; '' to hide
         'whatsapp' => '233209007733',     // digits only with country code, e.g. 233209007733
         'email' => 'info@atlanticautoservices.com',
         'address' => 'Accra, Ghana',

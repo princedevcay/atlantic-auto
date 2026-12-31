@@ -9,8 +9,8 @@ if ($waSocial !== '') {
 $text = $dark ? 'text-white/90 hover:text-white' : 'text-ink hover:text-primary';
 $muted = $dark ? 'text-white/70' : 'text-muted';
 $items = [];
-if (contact('phone') !== '') {
-    $items[] = ['phone', 'Call us', contact('phone'), tel_url(contact('phone'))];
+foreach (phone_numbers() as $i => $phone) {
+    $items[] = ['phone', $i === 0 ? 'Call us' : 'Or call', $phone, tel_url($phone)];
 }
 if (whatsapp_url() !== '') {
     $items[] = ['whatsapp', 'WhatsApp', whatsapp_display(), whatsapp_url('Hello Atlantic, I have a question.')];
